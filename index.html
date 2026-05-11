@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fat Joes — Perth's Most Addictive Takeaway</title>
+<meta name="description" content="Premium pizzas, loaded burgers, insane milkshakes. Perth's most legendary takeaway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;
+  --bg2:#050505;
+  --bg3:#0a0a0a;
+  --surface:#101010;
+  --surface2:#161616;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --text:#f0ede8;
+  --text2:#888;
+  --text3:#3a3a3a;
+  --accent:#ff4800;
+  --gold:#c8a45a;
+  --ff:'Space Grotesk',sans-serif;
+  --fb:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{border:none;background:none;font-family:inherit;cursor:pointer}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:22px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .35s,padding .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  padding:15px 48px;
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:var(--ff);font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.logo-dot{width:7px;height:7px;background:var(--accent);border-radius:50%}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);transition:color .25s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;padding:11px 26px;border-radius:100px;font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;transition:opacity .2s,transform .2s}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;padding:6px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--text);transition:transform .3s,opacity .3s}
+
+/* MOBILE NAV */
+.mobile-nav{
+  position:fixed;inset:0;z-index:950;
+  background:rgba(0,0,0,0.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav a{font-family:var(--ff);font-size:2.2rem;font-weight:700;color:var(--text);transition:color .2s}
+.mobile-nav a:hover{color:var(--accent)}
+.mobile-close{position:absolute;top:22px;right:24px;font-size:1.4rem;color:var(--text2);background:none;border:none;cursor:pointer}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:0 48px;position:relative;overflow:hidden;
+  background:#000;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-image:url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=1600&auto=format&fit=crop&q=80');
+  background-size:cover;background-position:center;
+  opacity:0.22;
+}
+#hero::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:linear-gradient(105deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 100%);
+}
+.hero-glow{
+  position:absolute;top:-10%;right:-5%;width:60vw;height:70vh;z-index:1;
+  background:radial-gradient(ellipse,rgba(255,72,0,0.13) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-10%;left:0;width:40vw;height:50vh;z-index:1;
+  background:radial-gradient(ellipse,rgba(200,164,90,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border2);border-radius:100px;
+  padding:7px 18px;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);
+  margin-bottom:36px;
+  opacity:0;animation:fadeUp .7s .3s ease forwards;
+}
+.tag-dot{width:5px;height:5px;background:var(--accent);border-radius:50%}
+.hero-h1{
+  font-family:var(--ff);
+  font-size:clamp(3.5rem,9vw,9.5rem);
+  font-weight:700;line-height:.92;letter-spacing:-0.04em;
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp .9s .55s ease forwards;
+}
+.hero-h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 40px rgba(255,72,0,.55),0 0 90px rgba(255,72,0,.2)}
+.hero-p{
+  font-size:1.05rem;color:var(--text2);max-width:480px;line-height:1.7;
+  margin-bottom:44px;
+  opacity:0;animation:fadeUp .7s .8s ease forwards;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s 1s ease forwards;
+}
+.btn-main{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--accent);color:#fff;
+  padding:16px 36px;border-radius:100px;
+  font-size:0.88rem;font-weight:700;letter-spacing:0.04em;
+  transition:opacity .2s,transform .25s;
+}
+.btn-main:hover{opacity:.88;transform:translateY(-2px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid var(--border2);color:var(--text);
+  padding:15px 32px;border-radius:100px;
+  font-size:0.88rem;font-weight:500;
+  transition:border-color .25s,background .25s,transform .25s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04);transform:translateY(-2px)}
+
+/* MARQUEE */
+.marquee-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);padding:0;
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:marquee 28s linear infinite;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  white-space:nowrap;padding:20px 32px;
+  font-size:0.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.38);display:flex;align-items:center;gap:24px;
+}
+.marquee-item .dot{width:5px;height:5px;border-radius:50%;background:var(--text3)}
+.marquee-item.hi{color:var(--accent)}
+.marquee-item.hi .dot{background:var(--accent)}
+.marquee-item.gi{color:var(--gold)}
+.marquee-item.gi .dot{background:var(--gold)}
+
+/* SECTIONS */
+.section{padding:120px 48px}
+.section-alt{background:var(--bg2)}
+.label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;
+}
+.label::before{content:'';width:28px;height:1px;background:var(--accent)}
+.h2{
+  font-family:var(--ff);
+  font-size:clamp(2.2rem,5vw,5rem);
+  font-weight:700;line-height:.97;letter-spacing:-.03em;
+  margin-bottom:18px;
+}
+.h2 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px rgba(255,72,0,.45),0 0 70px rgba(255,72,0,.15)}
+.sub{font-size:1rem;color:var(--text2);max-width:440px;line-height:1.7;margin-bottom:64px}
+
+/* SIGNATURE */
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sig-card{
+  position:relative;overflow:hidden;aspect-ratio:3/4;
+  background:var(--surface);
+}
+.sig-card:first-child{border-radius:20px 0 0 20px}
+.sig-card:last-child{border-radius:0 20px 20px 0}
+.sig-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sig-card:hover img{transform:scale(1.05)}
+.sig-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.3) 45%,transparent 70%)}
+.sig-info{position:absolute;bottom:0;left:0;right:0;padding:28px 24px}
+.sig-badge{
+  display:inline-block;background:var(--accent);color:#fff;
+  font-size:0.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 11px;border-radius:100px;margin-bottom:12px;
+}
+.sig-badge.g{background:var(--gold)}
+.sig-name{font-family:var(--ff);font-size:1.4rem;font-weight:700;line-height:1.1;margin-bottom:6px}
+.sig-price{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--gold)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.stat{background:var(--bg2);padding:48px 32px;text-align:center}
+.stat-n{font-family:var(--ff);font-size:3.8rem;font-weight:700;line-height:1;color:var(--accent);letter-spacing:-.04em;margin-bottom:10px}
+.stat-l{font-size:.78rem;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+
+/* MENU */
+.menu-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  padding-bottom:20px;margin-bottom:40px;
+  position:sticky;top:68px;z-index:100;
+  background:var(--bg);padding-top:14px;
+}
+.tab{
+  padding:10px 20px;border-radius:100px;
+  font-size:0.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text2);border:1px solid var(--border2);
+  background:var(--surface);
+  transition:all .22s;
+}
+.tab:hover{color:var(--text);border-color:rgba(255,255,255,.22);background:var(--surface2)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none}
+.panel.on{display:block}
+.cat-title{
+  font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text2);padding:16px 0;border-bottom:1px solid var(--border2);
+  margin-bottom:28px;display:flex;align-items:center;gap:12px;
+}
+.cat-title::before{content:'';width:20px;height:2px;background:var(--accent);flex-shrink:0}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:36px}
+.mc{
+  background:var(--surface);
+  padding:28px 28px 24px;
+  position:relative;overflow:hidden;
+  border:1px solid var(--border2);border-radius:16px;
+  min-height:160px;
+  transition:background .22s,border-color .25s,transform .25s,box-shadow .25s;
+}
+/* left accent strip */
+.mc::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);border-radius:16px 0 0 16px;
+  opacity:.3;transition:opacity .25s ease;
+}
+/* per-category food emoji watermark via panel ID */
+#panel-pizza    .mc::after{content:'🍕'}
+#panel-kebabs   .mc::after{content:'🥙'}
+#panel-burgers  .mc::after{content:'🍔'}
+#panel-wraps    .mc::after{content:'🌯'}
+#panel-fries    .mc::after{content:'🍟'}
+#panel-sides    .mc::after{content:'🍗'}
+#panel-shakes   .mc::after{content:'🥤'}
+#panel-desserts .mc::after{content:'🍪'}
+#panel-drinks   .mc::after{content:'🥃'}
+#panel-dips     .mc::after{content:'🫙'}
+#panel-boxes    .mc::after{content:'📦'}
+#panel-extras   .mc::after{content:'➕'}
+#panel-delivery .mc::after{content:'🚗'}
+/* DELIVERY AREA GRID */
+.da-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.da{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border:1px solid var(--border2);border-radius:12px;background:var(--surface);transition:background .2s,border-color .2s}
+.da:hover{background:var(--surface2);border-color:rgba(255,255,255,.18)}
+.da-name{font-family:var(--ff);font-size:.9rem;font-weight:600}
+.da-price{font-family:var(--ff);font-size:.9rem;font-weight:700;color:var(--gold);background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.22);padding:3px 10px;border-radius:100px}
+.mc::after{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-size:5rem;line-height:1;
+  opacity:.06;pointer-events:none;
+  transition:opacity .25s;
+}
+.mc:hover{
+  background:var(--surface2);
+  border-color:rgba(255,255,255,.2);
+  transform:translateY(-3px);
+  box-shadow:0 16px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,72,0,.1);
+}
+.mc:hover::before{opacity:1}
+.mc:hover::after{opacity:.11}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px}
+.mc-name{font-family:var(--ff);font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.mc-price{
+  font-family:var(--ff);font-size:.92rem;font-weight:700;color:var(--gold);white-space:nowrap;
+  background:rgba(200,164,90,.13);border:1px solid rgba(200,164,90,.25);
+  padding:5px 14px;border-radius:100px;flex-shrink:0;
+}
+.mc-desc{font-size:.83rem;color:rgba(255,255,255,.88);line-height:1.65;margin-bottom:14px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bx{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.bx-hot{background:rgba(255,72,0,.13);color:var(--accent)}
+.bx-best{background:rgba(200,164,90,.13);color:var(--gold)}
+.bx-new{background:rgba(80,200,80,.1);color:#6dc46d}
+.bx-sig{background:rgba(255,72,0,.2);color:#ff7040;border:1px solid rgba(255,72,0,.25)}
+/* SIZE CHIPS */
+.mc-sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mc-sz{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:8px;padding:6px 12px}
+.sz-label{font-size:.72rem;font-weight:600;color:var(--text2);font-family:var(--ff)}
+.sz-price{font-size:.84rem;font-weight:700;color:var(--gold);font-family:var(--ff)}
+
+/* REVIEWS */
+.review-row{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}
+.review-row::-webkit-scrollbar{display:none}
+.rcard{
+  flex:0 0 360px;scroll-snap-align:start;
+  border:1px solid var(--border);border-radius:18px;padding:32px;
+  background:rgba(255,255,255,.02);
+  transition:border-color .25s,transform .3s;
+}
+.rcard:hover{border-color:var(--border2);transform:translateY(-4px)}
+.stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:18px}
+.rtext{font-size:.9rem;line-height:1.7;font-style:italic;color:var(--text);margin-bottom:22px}
+.rauthor{display:flex;align-items:center;gap:12px}
+.ravatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff);font-weight:700;font-size:.9rem;color:#fff;
+}
+.rname{font-family:var(--ff);font-size:.85rem;font-weight:600}
+.rmeta{font-size:.72rem;color:var(--text2);margin-top:2px}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-img{border-radius:20px;overflow:hidden;aspect-ratio:1}
+.why-img img{width:100%;height:100%;object-fit:cover}
+.why-items{display:flex;flex-direction:column;gap:24px}
+.wi{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:24px;border-radius:14px;border:1px solid transparent;
+  transition:border-color .25s,background .25s;
+}
+.wi:hover{border-color:var(--border2);background:rgba(255,255,255,.02)}
+.wi-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,72,0,.1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.wi-title{font-family:var(--ff);font-size:1rem;font-weight:600;margin-bottom:5px}
+.wi-text{font-size:.82rem;color:var(--text2);line-height:1.6}
+
+/* CTA */
+#cta{
+  padding:140px 48px;text-align:center;position:relative;overflow:hidden;
+  background:var(--bg);
+}
+.cta-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:500px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,72,0,.1),transparent 70%);
+  pointer-events:none;
+}
+.cta-inner{position:relative;z-index:1;max-width:740px;margin:0 auto}
+.cta-h{
+  font-family:var(--ff);
+  font-size:clamp(2.8rem,7vw,7rem);
+  font-weight:700;line-height:.95;letter-spacing:-.04em;margin-bottom:28px;
+}
+.cta-h em{font-style:normal;color:var(--accent);text-shadow:0 0 40px rgba(255,72,0,.55),0 0 90px rgba(255,72,0,.2)}
+.cta-p{font-size:1rem;color:var(--text2);line-height:1.7;margin-bottom:44px}
+.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn-xl{padding:20px 48px;font-size:.95rem;font-weight:700;border-radius:100px;letter-spacing:.04em}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:70px 48px 36px;background:var(--bg)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:56px}
+.ft-brand{font-family:var(--ff);font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.ft-brand span{color:var(--accent)}
+.ft-desc{font-size:.82rem;color:var(--text2);line-height:1.7;max-width:260px;margin-bottom:22px}
+.socials{display:flex;gap:10px}
+.social{
+  width:38px;height:38px;border-radius:9px;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;color:var(--text2);
+  transition:border-color .22s,color .22s,transform .22s;
+}
+.social:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.ft-title{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:20px}
+.ft-links{display:flex;flex-direction:column;gap:11px}
+.ft-links a{font-size:.82rem;color:var(--text2);transition:color .2s}
+.ft-links a:hover{color:var(--text)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:36px;border-top:1px solid var(--border);flex-wrap:wrap;gap:14px}
+.ft-copy{font-size:.76rem;color:var(--text3)}
+.ft-legal{display:flex;gap:22px}
+.ft-legal a{font-size:.76rem;color:var(--text3);transition:color .2s}
+.ft-legal a:hover{color:var(--text2)}
+
+/* SCROLL REVEAL via CSS + IntersectionObserver */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-l.show{opacity:1;transform:translateX(0)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .why-grid{grid-template-columns:1fr;gap:48px}
+  .why-img{aspect-ratio:16/9}
+  .ft{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:860px){
+  nav{padding:18px 20px}
+  nav.scrolled{padding:13px 20px}
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  #hero{padding:0 20px;align-items:flex-end;padding-bottom:100px}
+  .hero-tag{margin-bottom:24px}
+  .section{padding:80px 20px}
+  .sig-grid{grid-template-columns:1fr;gap:2px}
+  .sig-card:first-child{border-radius:18px 18px 0 0}
+  .sig-card:last-child{border-radius:0 0 18px 18px}
+  .sig-card{aspect-ratio:4/3}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  #menu{padding:80px 20px}
+  .menu-tabs{top:60px}
+  .menu-grid{grid-template-columns:1fr;gap:12px}
+  .review-row{gap:14px}
+  .rcard{flex:0 0 290px}
+  #cta{padding:100px 20px}
+  footer{padding:56px 20px 28px}
+  .ft{grid-template-columns:1fr;gap:36px}
+  .ft-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column}
+  .btn-main,.btn-ghost{width:100%;justify-content:center}
+  .cta-btns{flex-direction:column;align-items:stretch}
+  .btn-xl{text-align:center}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="closeNav">✕</button>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#signature" onclick="closeMobileNav()">Specials</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#why" onclick="closeMobileNav()">About</a>
+  <a href="tel:+441738638638" style="color:var(--accent)" onclick="closeMobileNav()">Order Now</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo"><div class="logo-dot"></div>FAT <span>JOES</span></div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#signature">Specials</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#why">About</a>
+  </div>
+  <a href="tel:+441738638638" class="nav-cta">Order Now</a>
+  <button class="burger" id="openNav" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><div class="tag-dot"></div>Perth's #1 Takeaway</div>
+    <h1 class="hero-h1">Perth's<br><em>Most Addictive</em><br>Takeaway.</h1>
+    <p class="hero-p">Premium pizzas, loaded burgers, insane milkshakes and unforgettable flavour. Handcrafted daily. Always delivered hot.</p>
+    <div class="hero-btns">
+      <a href="tel:+441738638638" class="btn-main btn-xl">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+        Order Now
+      </a>
+      <a href="#menu" class="btn-ghost btn-xl">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item hi">FAT JOES<span class="dot"></span></div>
+    <div class="marquee-item gi">PERTH'S FINEST<span class="dot"></span></div>
+    <div class="marquee-item hi">HANDMADE DAILY<span class="dot"></span></div>
+    <div class="marquee-item gi">LOADED FLAVOUR<span class="dot"></span></div>
+    <div class="marquee-item hi">PREMIUM PIZZAS<span class="dot"></span></div>
+    <div class="marquee-item gi">SMASH BURGERS<span class="dot"></span></div>
+    <div class="marquee-item hi">INSANE MILKSHAKES<span class="dot"></span></div>
+    <div class="marquee-item gi">ORDER NOW<span class="dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item hi">FAT JOES<span class="dot"></span></div>
+    <div class="marquee-item gi">PERTH'S FINEST<span class="dot"></span></div>
+    <div class="marquee-item hi">HANDMADE DAILY<span class="dot"></span></div>
+    <div class="marquee-item gi">LOADED FLAVOUR<span class="dot"></span></div>
+    <div class="marquee-item hi">PREMIUM PIZZAS<span class="dot"></span></div>
+    <div class="marquee-item gi">SMASH BURGERS<span class="dot"></span></div>
+    <div class="marquee-item hi">INSANE MILKSHAKES<span class="dot"></span></div>
+    <div class="marquee-item gi">ORDER NOW<span class="dot"></span></div>
+  </div>
+</div>
+
+<!-- SIGNATURE -->
+<section id="signature" class="section">
+  <div class="label reveal">Signature Creations</div>
+  <h2 class="h2 reveal">The Icons.<br>The <em>Legends.</em></h2>
+  <p class="sub reveal">Three creations so extraordinary they define everything Fat Joes stands for.</p>
+  <div class="sig-grid">
+    <div class="sig-card reveal">
+      <img src="https://images.unsplash.com/photo-1716237387578-11ac7842b31e?w=600&auto=format&fit=crop&q=80" alt="Pepperoni Plus Pizza" loading="lazy">
+      <div class="sig-overlay"></div>
+      <div class="sig-info">
+        <div class="sig-badge">🔥 Best Seller</div>
+        <div class="sig-name">Pepperoni Plus Pizza</div>
+        <div class="sig-price">From £9.99</div>
+      </div>
+    </div>
+    <div class="sig-card reveal">
+      <img src="https://images.unsplash.com/photo-1773620494884-940e0db95e46?w=600&auto=format&fit=crop&q=80" alt="Mega Donner Boss Box" loading="lazy">
+      <div class="sig-overlay"></div>
+      <div class="sig-info">
+        <div class="sig-badge g">⭐ Signature</div>
+        <div class="sig-name">Mega Donner Boss Box</div>
+        <div class="sig-price">£15.99</div>
+      </div>
+    </div>
+    <div class="sig-card reveal">
+      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop&q=80" alt="Rocher Madness Milkshake" loading="lazy">
+      <div class="sig-overlay"></div>
+      <div class="sig-info">
+        <div class="sig-badge">✨ Fan Favourite</div>
+        <div class="sig-name">Rocher Madness Milkshake</div>
+        <div class="sig-price">£4.50</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-alt" style="padding:80px 48px">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="stat-n" data-count="5000">0</div><div class="stat-l">Orders Monthly</div></div>
+    <div class="stat reveal"><div class="stat-n" data-count="4.9">0</div><div class="stat-l">Average Rating</div></div>
+    <div class="stat reveal"><div class="stat-n" data-count="50">0</div><div class="stat-l">Menu Items</div></div>
+    <div class="stat reveal"><div class="stat-n" data-count="100">0</div><div class="stat-l">% Fresh Daily</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="label reveal">Full Menu</div>
+  <h2 class="h2 reveal">What Are<br>You <em>Craving?</em></h2>
+  <p class="sub reveal">Every item cooked to order. No freezers. No shortcuts. Just incredible food.</p>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button class="tab on" data-tab="pizza">🍕 Pizza</button>
+    <button class="tab" data-tab="kebabs">🥙 Kebabs</button>
+    <button class="tab" data-tab="burgers">🍔 Burgers</button>
+    <button class="tab" data-tab="wraps">🌯 Wraps</button>
+    <button class="tab" data-tab="boxes">📦 Boxes</button>
+    <button class="tab" data-tab="fries">🍟 Loaded Fries</button>
+    <button class="tab" data-tab="sides">Sides</button>
+    <button class="tab" data-tab="shakes">🥤 Milkshakes</button>
+    <button class="tab" data-tab="desserts">🍪 Desserts</button>
+    <button class="tab" data-tab="drinks">Drinks</button>
+    <button class="tab" data-tab="dips">Dips</button>
+    <button class="tab" data-tab="extras">Extras</button>
+    <button class="tab" data-tab="delivery">🚗 Delivery</button>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="panel on" id="panel-pizza">
+    <div class="cat-title">Freshly made to order from freshly prepared dough, baked with our own special sauce &amp; topped with mozzarella and cheddar — available in 9&quot;, 12&quot; &amp; 14&quot;</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Margherita Classica</div><div class="mc-price">From £9.99</div></div><div class="mc-desc">Tomato base, mozzarella and cheddar cheese.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Vegetable Supreme</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Onions, mushrooms, mixed peppers and sweetcorn.</div><div class="badges"><span class="bx bx-new">Vegetarian</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Supreme</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Chicken, sweetcorn and mushrooms.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Pepperoni Plus</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Extra pepperoni and extra cheese.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Doner Delight</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Lamb doner, onions and mixed peppers.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Hot Doner Delight</div><div class="mc-price">From £11.49</div></div><div class="mc-desc">Lamb doner, onions, mixed peppers and jalapeños.</div><div class="badges"><span class="bx bx-hot">🔥 Hot</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Texas BBQ Chicken</div><div class="mc-price">From £11.49</div></div><div class="mc-desc">BBQ chicken, mixed peppers, mushroom, onions and BBQ sauce.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Hot &amp; Spicy</div><div class="mc-price">From £11.49</div></div><div class="mc-desc">Pepperoni, spicy chicken, chilli, mixed peppers and jalapeños.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Meat Feast</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Turkey, pepperoni and spicy beef.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mexicana</div><div class="mc-price">From £12.99</div></div><div class="mc-desc">Spicy chicken, spicy lamb, onion, mixed peppers and jalapeños.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">DIY Special</div><div class="mc-price">From £11.49</div></div><div class="mc-desc">Tomato sauce, cheese and any 3 toppings of your choice.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Special Pizza</div><div class="mc-price">From £13.99</div></div><div class="mc-desc">Pepperoni, chicken tikka, mixed peppers and jalapeños.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Pizzalone (Calzone)</div><div class="mc-price">From £10.99</div></div><div class="mc-desc">Any 3 toppings, mozzarella, cheddar and tomato sauce — folded and baked.</div></div>
+    </div>
+  </div>
+
+  <!-- KEBABS -->
+  <div class="panel" id="panel-kebabs">
+    <div class="cat-title">Served in pitta bread with salad &amp; sauce of choice</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Lamb Doner Kebab</div><div class="mc-price">From £7.50</div></div><div class="mc-desc">Lamb mince specially seasoned and grilled on an upright revolving grill, then carved fresh.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Tikka Kebab</div><div class="mc-price">From £7.99</div></div><div class="mc-desc">Grilled chicken tikka chunks with green peppers and onions.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Special Mixed Kebab</div><div class="mc-price">From £8.99</div></div><div class="mc-desc">Chicken tikka and lamb doner combined with peppers and onions.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+    </div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="panel" id="panel-burgers">
+    <div class="cat-title">Served with salad &amp; sauce — meal deal includes chips &amp; soft drink</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Blockbuster Burger</div><div class="mc-price">From £6.50</div></div><div class="mc-desc">Chicken breast fillet, mayo, cheese and salad.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Blazing Chick Burger</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Spicy chicken breast fillet, hot sauce, salad and cheese.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Supreme Burger</div><div class="mc-price">From £7.50</div></div><div class="mc-desc">Chicken breast fillet, hash brown, mayonnaise, cheese and salad.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">New Yorker Burger</div><div class="mc-price">From £7.50</div></div><div class="mc-desc">Beef patty, turkey bacon, house sauce, salad and cheese.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mac Daddy Burger</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Chicken fillet with 2 mac n cheese bites, burger sauce, salad and cheese.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">The Godfather Burger</div><div class="mc-price">From £7.50</div></div><div class="mc-desc">Beef patty, strips of doner meat, onion rings, house sauce, cheese and salad.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">The Cowboy Burger</div><div class="mc-price">From £8.99</div></div><div class="mc-desc">Beef patty with chicken fillet, burger sauce, salad and cheese.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Single Burger</div><div class="mc-price">From £6.50</div></div><div class="mc-desc">Flame grilled beef burger, burger sauce, cheese and salad.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Double Burger</div><div class="mc-price">From £8.50</div></div><div class="mc-desc">2× beef burgers, burger sauce, cheese and salad.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-sig">⚡ Signature</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Special Burger</div><div class="mc-price">From £8.50</div></div><div class="mc-desc">Beef patty, chicken tikka, tangy sauce, cheese and salad.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span></div></div>
+    </div>
+  </div>
+
+  <!-- WRAPS -->
+  <div class="panel" id="panel-wraps">
+    <div class="cat-title">Hot wrapped sandwiches filled with mouthwatering fillings — meal deal includes chips &amp; soft drink</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Tikka Wrap</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Grilled chicken tikka, garlic mayo, cheese and salad.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Kebab Wrap</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Doner meat, salad and chilli sauce.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Hoggie Wrap</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Doner meat, chips, cheese, salad and chilli sauce.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fried Chicken Wrap</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Crispy chicken strips, garlic mayo, cheese and salad.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Peri Peri Wrap</div><div class="mc-price">From £6.99</div></div><div class="mc-desc">Grilled peri peri chicken, peri peri sauce, salad and cheese.</div><div class="badges"><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mighty Meat Wrap</div><div class="mc-price">From £8.49</div></div><div class="mc-desc">Chicken tikka and doner meat with peri peri sauce and salad.</div><div class="badges"><span class="bx bx-hot">🔥 Loaded</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">BBQ Chicken Wrap</div><div class="mc-price">From £10.49</div></div><div class="mc-desc">Crispy chicken fillet pieces, BBQ sauce, cheese and salad.</div></div>
+    </div>
+  </div>
+
+  <!-- BOXES -->
+  <div class="panel" id="panel-boxes">
+    <div class="cat-title">The ultimate sharing boxes — everything in one</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Loaded Fries Box</div><div class="mc-price">£9.99</div></div><div class="mc-desc">Crispy chips mixed with sautéed peppers and onions, sprinkled with Fat Joes special spices and topped with mozzarella and cheddar cheese.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Munchy Box 1</div><div class="mc-price">£14.99</div></div><div class="mc-desc">Doner meat, chips, chicken pakora, onion rings, potato wedges, 2 sauces and 1 can of soft drink.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Variety Box</div><div class="mc-price">£14.99</div></div><div class="mc-desc">Chicken nuggets, chicken strips, chicken pakora, potato wedges, onion rings, chips, 2 sauces and a can of drink.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+    </div>
+  </div>
+
+  <!-- LOADED FRIES -->
+  <div class="panel" id="panel-fries">
+    <div class="cat-title">Premium fries loaded with incredible toppings</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Special Loaded Fries</div><div class="mc-price">£9.99</div></div><div class="mc-desc">Crispy chips mixed with sautéed peppers and onions, sprinkled with Fat Joes special spices and topped with mozzarella and cheddar cheese.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Tikka Loaded Fries</div><div class="mc-price">£7.99</div></div><div class="mc-desc">Tikka-spiced chicken, raita drizzle, mango chutney and coriander on crispy fries.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Crispy Chicken Loaded Fries</div><div class="mc-price">£7.99</div></div><div class="mc-desc">Hand-battered crispy chicken strips on fries with house sauce and pickles.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Doner Meat Loaded Fries</div><div class="mc-price">£7.99</div></div><div class="mc-desc">Tender carved doner meat heaped on golden fries with garlic mayo and chilli.</div></div>
+    </div>
+  </div>
+
+  <!-- SIDES -->
+  <div class="panel" id="panel-sides">
+    <div class="cat-title">Perfect to share or add to your meal — most items served with a dip</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fries</div><div class="mc-price">£4.99</div></div><div class="mc-desc">Premium hand-cut fries seasoned with our signature salt blend.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Cheesy Fries</div><div class="mc-price">£6.50</div></div><div class="mc-desc">Fries smothered in rich cheddar cheese sauce.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Peri Peri Fries</div><div class="mc-price">£5.99</div></div><div class="mc-desc">Fries tossed in our signature peri peri seasoning blend.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Curly Fries</div><div class="mc-price">£5.99</div></div><div class="mc-desc">Seasoned curly fries, crispy on the outside, fluffy inside.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Potato Wedges</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Thick-cut seasoned potato wedges, crispy skin-on.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Doner &amp; Fries</div><div class="mc-price">£7.50</div></div><div class="mc-desc">Tender doner meat served on a bed of seasoned fries.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Bites</div><div class="mc-price">£6.49</div></div><div class="mc-desc">Crispy seasoned chicken bites, perfect for dipping.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Strippers</div><div class="mc-price">£6.49</div></div><div class="mc-desc">Thick hand-battered chicken strips, juicy inside, crispy outside.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Pakora</div><div class="mc-price">£6.50</div></div><div class="mc-desc">South Asian-style crispy spiced chicken pieces.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Jalapeño Poppers</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Crispy jalapeño poppers with a melted cheese centre.</div><div class="badges"><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mozzarella Sticks</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Golden crispy mozzarella sticks with marinara dipping sauce.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mac N Cheese Bites</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Creamy mac n cheese encased in a crispy golden shell.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Onion Rings</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Beer-battered onion rings, golden and crispy.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Garlic Bread (5 pcs)</div><div class="mc-price">£6.99</div></div><div class="mc-desc">Toasted garlic bread with buttery garlic spread and fresh parsley.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Garlic Bread with Cheese &amp; Chicken Tikka (4 pcs)</div><div class="mc-price">£7.99</div></div><div class="mc-desc">Garlic bread loaded with melted cheese and spiced chicken tikka.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Halloumi Sticks</div><div class="mc-price">£5.99</div></div><div class="mc-desc">Crispy golden halloumi sticks with a sweet chilli dip.</div><div class="badges"><span class="bx bx-new">Vegetarian</span></div></div>
+    </div>
+  </div>
+
+  <!-- MILKSHAKES -->
+  <div class="panel" id="panel-shakes">
+    <div class="cat-title">Signature Shakes — handcrafted, thick and totally over the top</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fat Joes Shake</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Jammie dodger, cheesecake crumbs, strawberry sauce and whipped cream.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Strawberries &amp; Cream</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Strawberries, Milky Way pieces, strawberry sauce and whipped cream.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mango Magic</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Fresh mangos blended smooth with cream.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Rocher Madness</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Ferrero Rocher blended in, chocolate sauce drizzle and whipped cream.</div><div class="badges"><span class="bx bx-sig">⚡ Signature</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Oreo Dream</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Oreo biscuits blended in with chocolate sauce and whipped cream.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Biscotti</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Biscoff biscuits, biscotti sauce and whipped cream.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Kinder Surprise</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Kinder Bueno blended in with chocolate sauce and whipped cream.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Bubblegum</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Bubblegum flavour with bubblegum sauce and whipped cream.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Soprano</div><div class="mc-price">£5.50</div></div><div class="mc-desc">Banana crisp, toffee sauce and whipped cream.</div></div>
+    </div>
+    <div class="cat-title">Classic Milkshakes</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Banana Classic</div><div class="mc-price">£4.50</div></div><div class="mc-desc">Smooth banana milkshake, the classic way.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chocolate Classic</div><div class="mc-price">£4.50</div></div><div class="mc-desc">Rich chocolate milkshake, thick and indulgent.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Strawberry Classic</div><div class="mc-price">£4.50</div></div><div class="mc-desc">Fresh strawberry flavour, sweet and creamy.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Vanilla Classic</div><div class="mc-price">£4.50</div></div><div class="mc-desc">Pure vanilla. Simple. Perfect.</div></div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="panel" id="panel-desserts">
+    <div class="cat-title">The perfect sweet finish</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chocolate Fudge Cake with Hot Custard</div><div class="mc-price">£5.99</div></div><div class="mc-desc">Warm, rich chocolate fudge cake served with pouring hot custard.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Strawberry &amp; Cream Cheesecake</div><div class="mc-price">£3.99</div></div><div class="mc-desc">Gluten-free biscuit base topped with vanilla cheese and strawberries.</div><div class="badges"><span class="bx bx-new">Vegetarian</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">New York Cheesecake</div><div class="mc-price">£3.99</div></div><div class="mc-desc">Gluten-free biscuit base topped with a classic baked New York style cheesecake.</div><div class="badges"><span class="bx bx-new">Vegetarian</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Vanilla &amp; Biscoff Cheesecake</div><div class="mc-price">£3.99</div></div><div class="mc-desc">Gluten-free biscuit base topped with vanilla cheese and biscoff crumbs.</div><div class="badges"><span class="bx bx-new">Vegetarian</span></div></div>
+    </div>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="panel" id="panel-drinks">
+    <div class="cat-title">Chilled cans — 330ml</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Coke</div><div class="mc-price">£1.80</div></div><div class="mc-desc">330ml can.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Diet Coke</div><div class="mc-price">£1.30</div></div><div class="mc-desc">330ml can.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fanta</div><div class="mc-price">£1.30</div></div><div class="mc-desc">330ml can.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Irn Bru</div><div class="mc-price">£1.30</div></div><div class="mc-desc">330ml can. A Scottish classic.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Diet Irn Bru</div><div class="mc-price">£1.30</div></div><div class="mc-desc">330ml can.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Sprite</div><div class="mc-price">£1.30</div></div><div class="mc-desc">330ml can.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+    </div>
+  </div>
+
+  <!-- DIPS -->
+  <div class="panel" id="panel-dips">
+    <div class="cat-title">Premium house-made sauces and dips (2oz)</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">BBQ</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Smoky, tangy hickory BBQ sauce.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chilli Sauce — Mild</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">The milder version of our signature chilli sauce.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chilli Sauce — Extra Hot</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Fat Joes house hot chilli sauce. Seriously hot.</div><div class="badges"><span class="bx bx-hot">🔥 Extra Hot</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Sweet Chilli</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Sweet and mildly spiced chilli sauce.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Peri Peri</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Our signature peri peri sauce — bold and smoky.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Garlic Mayonnaise</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">House-made roasted garlic mayonnaise.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Spicy Mayonnaise</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Creamy mayo with a spicy kick.</div><div class="badges"><span class="bx bx-hot">🔥 Spicy</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Mayonnaise</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Classic creamy mayonnaise.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Ketchup</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Classic tomato ketchup.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Nacho Cheese Sauce</div><div class="mc-price">From £1.10</div></div><div class="mc-desc">Rich, melty nacho cheese sauce.</div></div>
+    </div>
+  </div>
+
+  <!-- EXTRAS -->
+  <div class="panel" id="panel-extras">
+    <div class="cat-title">Add-ons to customise any meal</div>
+    <div class="menu-grid">
+      <div class="mc"><div class="mc-head"><div class="mc-name">Cheese Slice</div><div class="mc-price">£1.00</div></div><div class="mc-desc">Add an extra cheese slice to any burger or wrap.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Hash Brown</div><div class="mc-price">£1.00</div></div><div class="mc-desc">Golden crispy hash brown — the secret burger upgrade.</div><div class="badges"><span class="bx bx-best">⭐ Best Seller</span></div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Onion Rings</div><div class="mc-price">£1.00</div></div><div class="mc-desc">Add crispy onion rings to any meal.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Fried Onion</div><div class="mc-price">£1.00</div></div><div class="mc-desc">Caramelised fried onions — great in any burger or wrap.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Turkey Bacon</div><div class="mc-price">£1.50</div></div><div class="mc-desc">Crispy turkey bacon strips added to any order.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Tikka</div><div class="mc-price">£1.50</div></div><div class="mc-desc">Add spiced chicken tikka to any pizza, wrap or burger.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Beef Patty</div><div class="mc-price">£2.00</div></div><div class="mc-desc">Add an extra beef patty to any burger for maximum impact.</div></div>
+      <div class="mc"><div class="mc-head"><div class="mc-name">Chicken Fillet</div><div class="mc-price">Ask us</div></div><div class="mc-desc">Add a chicken fillet to any meal.</div></div>
+    </div>
+  </div>
+
+  <!-- DELIVERY CHARGES -->
+  <div class="panel" id="panel-delivery">
+    <div class="cat-title">Additional delivery charges for areas outside our standard radius</div>
+    <div class="da-grid">
+      <div class="da"><span class="da-name">Almondbank</span><span class="da-price">£2.50</span></div>
+      <div class="da"><span class="da-name">Balbeggie</span><span class="da-price">£2.50</span></div>
+      <div class="da"><span class="da-name">Bertha Park</span><span class="da-price">£2.00</span></div>
+      <div class="da"><span class="da-name">Bridge of Earn</span><span class="da-price">£3.00</span></div>
+      <div class="da"><span class="da-name">Glencarse</span><span class="da-price">£4.00</span></div>
+      <div class="da"><span class="da-name">Guildtown</span><span class="da-price">£3.00</span></div>
+      <div class="da"><span class="da-name">Huntingtower</span><span class="da-price">£2.00</span></div>
+      <div class="da"><span class="da-name">Stanley</span><span class="da-price">£4.00</span></div>
+      <div class="da"><span class="da-name">Forgandenny</span><span class="da-price">£5.50</span></div>
+      <div class="da"><span class="da-name">Pitroddie</span><span class="da-price">£6.00</span></div>
+      <div class="da"><span class="da-name">Luncarty</span><span class="da-price">£2.50</span></div>
+      <div class="da"><span class="da-name">Methven</span><span class="da-price">£3.50</span></div>
+      <div class="da"><span class="da-name">St Meadows</span><span class="da-price">£4.00</span></div>
+      <div class="da"><span class="da-name">Pitcairngreen</span><span class="da-price">£3.00</span></div>
+      <div class="da"><span class="da-name">Glendoick</span><span class="da-price">£6.00</span></div>
+      <div class="da"><span class="da-name">Abernethy</span><span class="da-price">£7.00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section section-alt">
+  <div class="why-grid">
+    <div class="why-img reveal-l">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=650&auto=format&fit=crop&q=80" alt="Fat Joes Kitchen" loading="lazy">
+    </div>
+    <div>
+      <div class="label reveal">Why Fat Joes</div>
+      <h2 class="h2 reveal">No Shortcuts.<br>Ever. <em>Period.</em></h2>
+      <p class="sub reveal" style="margin-bottom:36px">Built on one obsession — making the most craveable takeaway food Perth has ever tasted.</p>
+      <div class="why-items">
+        <div class="wi reveal"><div class="wi-icon">🔥</div><div><div class="wi-title">Made Fresh Every Order</div><div class="wi-text">Nothing sits under a lamp. We cook when you order. Every single time.</div></div></div>
+        <div class="wi reveal"><div class="wi-icon">🍕</div><div><div class="wi-title">Handmade Dough Daily</div><div class="wi-text">Our pizza dough is handmade in-house every morning. Real flour, real time, real flavour.</div></div></div>
+        <div class="wi reveal"><div class="wi-icon">⭐</div><div><div class="wi-title">Premium Ingredients Only</div><div class="wi-text">From our slow-cooked doner to our premium beef patties — quality is non-negotiable.</div></div></div>
+        <div class="wi reveal"><div class="wi-icon">💎</div><div><div class="wi-title">Perth's Most Loved</div><div class="wi-text">Thousands of five-star reviews. A community obsession. Built on flavour.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div class="label reveal">Customer Love</div>
+  <h2 class="h2 reveal">Perth Has <em>Spoken.</em></h2>
+  <div style="display:flex;align-items:center;gap:10px;margin:14px 0 40px" class="reveal">
+    <span style="color:var(--gold);font-size:1.1rem;letter-spacing:2px">★★★★★</span>
+    <span style="color:var(--text2);font-size:.88rem">4.9 stars · 2,000+ reviews</span>
+  </div>
+  <div class="review-row">
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"Best place in Perth. Try their Burgers and Pizzas. The Milkshakes are amazing. Honestly nothing comes close."</p><div class="rauthor"><div class="ravatar">R</div><div><div class="rname">Raj Kumar</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"The Fat Joes Special Loaded Fries are absolutely unreal. I've ordered them three times this week. Zero regrets."</p><div class="rauthor"><div class="ravatar">S</div><div><div class="rname">Sarah Mitchell</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"The Rocher Madness milkshake is genuinely life-changing. And the Mega Boss Box? My family devoured it in minutes."</p><div class="rauthor"><div class="ravatar">J</div><div><div class="rname">Jamie Anderson</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"Hot Doner Delight pizza is insane. The crispy base, the loaded toppings — best pizza I've had in Perth. Period."</p><div class="rauthor"><div class="ravatar">A</div><div><div class="rname">Amir Hassan</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"Ordered the Fat Joes Smash burger and I genuinely don't think I can eat a normal burger again. This place ruined all others."</p><div class="rauthor"><div class="ravatar">L</div><div><div class="rname">Lisa Thompson</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+    <div class="rcard"><div class="stars">★★★★★</div><p class="rtext">"Fast, fresh, unbelievably good. The doner wrap is better than any kebab shop I've been to. Perth knows about this place for a reason."</p><div class="rauthor"><div class="ravatar">D</div><div><div class="rname">David Clarke</div><div class="rmeta">Google Review · Verified</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="label reveal" style="justify-content:center;margin-bottom:24px">Ready to Order?</div>
+    <h2 class="cta-h reveal">Don't Just<br><em>Crave It.</em><br>Order It.</h2>
+    <p class="cta-p reveal">Perth's most legendary takeaway is one call away.<br>Fresh. Handmade. Unforgettable. Every time.</p>
+    <div class="cta-btns reveal">
+      <a href="tel:+441738638638" class="btn-main btn-xl">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+        Call to Order
+      </a>
+      <a href="#menu" class="btn-ghost btn-xl">Explore Full Menu</a>
+    </div>
+    <p style="margin-top:28px;font-size:.76rem;color:var(--text3)" class="reveal">Tue–Thu 4–11pm &nbsp;·&nbsp; Fri–Sun 4:30pm–12am &nbsp;·&nbsp; Monday Closed</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="ft-brand">FAT <span>JOES</span></div>
+      <p class="ft-desc">Perth's most addictive takeaway. Handmade pizzas, smash burgers, doner kebabs, loaded fries and legendary milkshakes. Crafted fresh. Delivered hot.</p>
+      <div class="socials">
+        <a href="#" class="social" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="social" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="social" aria-label="TikTok"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.33 6.34V9.17a8.18 8.18 0 004.78 1.52v-3.4a4.84 4.84 0 01-1.01-.6z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">Menu</div>
+      <div class="ft-links"><a href="#menu">Pizzas</a><a href="#menu">Kebabs</a><a href="#menu">Burgers</a><a href="#menu">Wraps</a><a href="#menu">Loaded Fries</a><a href="#menu">Milkshakes</a></div>
+    </div>
+    <div>
+      <div class="ft-title">Info</div>
+      <div class="ft-links"><a href="#why">About Us</a><a href="#reviews">Reviews</a><a href="#">Allergens</a><a href="#">Catering</a></div>
+    </div>
+    <div>
+      <div class="ft-title">Contact</div>
+      <div class="ft-links"><a href="tel:+441738638638">📞 01738 638638</a><a href="https://maps.google.com/?q=7+Main+St,+Bridgend,+Perth+PH2+7HD" target="_blank">📍 7 Main St, Bridgend, Perth PH2 7HD</a><a href="#">🕓 Tue–Thu: 4–11pm</a><a href="#">🕓 Fri–Sun: 4:30pm–12am</a><a href="#">❌ Monday: Closed</a></div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2026 Fat Joes. All rights reserved.</div>
+    <div class="ft-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Allergens</a></div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL STATE — passive, simple
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// MOBILE NAV
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+document.getElementById('openNav').addEventListener('click', () => document.getElementById('mobileNav').classList.add('open'));
+document.getElementById('closeNav').addEventListener('click', closeMobileNav);
+
+// MENU TABS
+document.getElementById('menuTabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  tab.classList.add('on');
+  const panel = document.getElementById('panel-' + tab.dataset.tab);
+  if (panel) panel.classList.add('on');
+  tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+});
+
+// SCROLL REVEAL — pure IntersectionObserver, zero GSAP overhead
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-l').forEach(el => revealObserver.observe(el));
+
+// COUNTER ANIMATION — IntersectionObserver, fires once
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.count);
+    const isDecimal = target % 1 !== 0;
+    const duration = 1800;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = target * ease;
+      el.textContent = isDecimal ? val.toFixed(1) : Math.round(val).toLocaleString();
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+</script>
+</body>
+</html>
